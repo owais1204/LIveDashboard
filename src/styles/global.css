@@ -1,0 +1,129 @@
+/* =============================================================
+   GLOBAL CSS  — Design Tokens, Reset, Animations
+   Theme: Industrial dark — deep charcoal, electric cyan accent
+   Fonts: Syne (headings/UI) + IBM Plex Mono (numbers/data)
+   ============================================================= */
+
+:root {
+  /* Backgrounds (darkest → lightest) */
+  --bg-0: #070b0f;
+  --bg-1: #0d1117;
+  --bg-2: #161b22;
+  --bg-3: #1c2333;
+  --bg-4: #243044;
+
+  /* Borders */
+  --b0: rgba(255,255,255,0.04);
+  --b1: rgba(255,255,255,0.08);
+  --b2: rgba(255,255,255,0.13);
+  --b3: rgba(255,255,255,0.20);
+
+  /* Primary accent — Electric Cyan */
+  --cyan:        #00d4ff;
+  --cyan-dim:    rgba(0,212,255,0.10);
+  --cyan-glow:   rgba(0,212,255,0.28);
+  --cyan-border: rgba(0,212,255,0.22);
+
+  /* Semantic palette */
+  --green:     #3ddc84;
+  --green-dim: rgba(61,220,132,0.12);
+  --red:       #ff5c5c;
+  --red-dim:   rgba(255,92,92,0.12);
+  --amber:     #ffb340;
+  --amber-dim: rgba(255,179,64,0.12);
+  --blue:      #58a6ff;
+  --blue-dim:  rgba(88,166,255,0.12);
+
+  /* Text scale */
+  --t0: #e6edf3;
+  --t1: #8b949e;
+  --t2: #4d5561;
+  --t3: #2d333b;
+
+  /* Typography */
+  --font-ui:   'Syne', sans-serif;
+  --font-data: 'IBM Plex Mono', monospace;
+
+  /* Spacing */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px;
+  --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+
+  /* Radii */
+  --r1:4px; --r2:8px; --r3:12px; --r4:18px; --r5:28px;
+
+  /* Shadows */
+  --sh1: 0 1px 4px rgba(0,0,0,.5);
+  --sh2: 0 4px 16px rgba(0,0,0,.55);
+  --sh3: 0 8px 32px rgba(0,0,0,.65);
+
+  /* Layout */
+  --sidebar-w: 228px;
+  --header-h:  62px;
+
+  /* Easing */
+  --ease-fast: 130ms ease;
+  --ease-base: 230ms ease;
+  --ease-slow: 400ms ease;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size:16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-0);
+  color: var(--t0);
+  min-height: 100vh;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+a      { color:inherit; text-decoration:none; }
+button { font-family:inherit; cursor:pointer; border:none; background:none; }
+
+/* Subtle grid texture on page bg */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+#root { position:relative; z-index:1; }
+
+/* Scrollbar */
+::-webkit-scrollbar        { width:5px; }
+::-webkit-scrollbar-track  { background:transparent; }
+::-webkit-scrollbar-thumb  { background:var(--b2); border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background:var(--b3); }
+
+/* Focus ring (keyboard a11y) */
+:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:var(--r1); }
+
+/* ── KEYFRAMES ── */
+@keyframes pulseDot {
+  0%,100% { opacity:1; box-shadow:0 0 0 0 var(--green); }
+  50%     { opacity:.5; box-shadow:0 0 0 6px transparent; }
+}
+@keyframes spin       { to { transform:rotate(360deg); } }
+@keyframes shimmer    { 0%{background-position:-600px 0} 100%{background-position:600px 0} }
+@keyframes fadeUp     { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes flipValue  { 0%{opacity:0;transform:translateY(-7px) scale(.96)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes alertBlink { 0%,100%{opacity:1} 50%{opacity:.5} }
+@keyframes cardReveal { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+/* Page transition helper */
+.page-animate { animation: fadeUp .3s ease both; }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--r1);
+}
+
+/* Accessibility helper */
+.sr-only {
+  position:absolute; width:1px; height:1px; padding:0;
+  margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
